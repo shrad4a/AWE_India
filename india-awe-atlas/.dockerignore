@@ -1,0 +1,11 @@
+.git
+.venv
+.pytest_cache
+**/__pycache__
+*.pyc
+
+data/
+outputs/
+
+dashboard/web/node_modules/
+dashboard/web/dist/

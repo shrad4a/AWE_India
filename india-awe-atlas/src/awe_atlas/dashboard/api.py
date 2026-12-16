@@ -307,6 +307,8 @@ class Handler(BaseHTTPRequestHandler):
                 pass
 
     def _api(self, name: str, q: dict):
+        if name == "health":
+            return self._json({"status": "ok"})
         if name == "meta":
             return self._json(payload_meta())
         if name == "atlas":
