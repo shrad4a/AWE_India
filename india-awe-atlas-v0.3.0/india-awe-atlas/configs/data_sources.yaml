@@ -1,0 +1,108 @@
+# Data-source registry. Each entry documents provenance and access. URLs below were checked against
+# provider documentation at build time (2026-11); verify again before a publication run.
+# status values: available | authentication_required | manual_import_required | temporarily_unavailable | not_assessed
+
+era5_arco_pressure_levels:
+  name: ARCO-ERA5 analysis-ready, 37 pressure levels + surface fields
+  provider: Google Research (derived from ECMWF/Copernicus ERA5)
+  uri: gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+  documentation: https://github.com/google-research/arco-era5
+  access: anonymous (gcsfs token='anon')
+  grid: 0.25 deg regular lat-lon (REGRIDDED from native ERA5; not the native reduced-Gaussian grid)
+  vertical: 37 pressure levels (1-1000 hPa)
+  temporal: hourly
+  licence: Copernicus licence (ERA5); see ARCO-ERA5 README
+  status: not_assessed
+
+era5_arco_model_levels:
+  name: ARCO-ERA5 analysis-ready, 137 model levels
+  provider: Google Research (derived from ECMWF/Copernicus ERA5)
+  uri: gs://gcp-public-data-arco-era5/ar/model-level-1h-0p25deg.zarr-v1
+  documentation: https://github.com/google-research/arco-era5
+  access: anonymous
+  grid: 0.25 deg regular lat-lon (REGRIDDED)
+  vertical: hybrid sigma-pressure model levels 1-137 (requires L137 a/b coefficients)
+  temporal: hourly
+  notes: Variable names are discovered from store metadata at run time; surface pressure and surface
+         geopotential are taken from the pressure-level store when absent here.
+  status: not_assessed
+
+era5_cds:
+  name: ERA5 via Copernicus Climate Data Store
+  provider: ECMWF / Copernicus C3S
+  datasets: [reanalysis-era5-pressure-levels, reanalysis-era5-single-levels, reanalysis-era5-complete]
+  documentation: https://cds.climate.copernicus.eu/how-to-api
+  access: CDS account + personal access token in ~/.cdsapirc or env CDSAPI_URL / CDSAPI_KEY
+  status: authentication_required
+
+l137_coefficients:
+  name: ECMWF L137 hybrid-level a/b coefficients
+  provider: ECMWF
+  documentation: https://confluence.ecmwf.int/display/UDOC/L137+model+level+definitions
+  local_file: data/reference/era5_l137_ab.csv
+  notes: Not shipped with the software. Obtain from ECMWF (see docs/data_sources.md) or from the 'pv'
+         GRIB key of a downloaded ERA5 model-level file. The loader validates the table on import.
+  status: manual_import_required
+
+merra2_m2i3nvasm:
+  name: MERRA-2 inst3_3d_asm_Nv (M2I3NVASM) V5.12.4
+  provider: NASA GMAO / GES DISC
+  base_url: https://goldsmr5.gesdisc.eosdis.nasa.gov/data/MERRA2/M2I3NVASM.5.12.4
+  opendap_url: https://goldsmr5.gesdisc.eosdis.nasa.gov/opendap/MERRA2/M2I3NVASM.5.12.4
+  file_pattern: "{year}/{month:02d}/MERRA2_{stream}.inst3_3d_asm_Nv.{year}{month:02d}{day:02d}.nc4"
+  streams_to_try: ["400", "401"]   # 401 = reprocessed months; tried only if 400 is absent
+  grid: 0.625 deg lon x 0.5 deg lat
+  vertical: 72 model layers; lev=1 top, lev=72 bottom; H = mid-layer height (m above sea level)
+  temporal: 3-hourly instantaneous (00,03,...,21 UTC)
+  access: NASA Earthdata Login; ~/.netrc entry for urs.earthdata.nasa.gov, or EARTHDATA_USERNAME/PASSWORD
+  status: authentication_required
+
+igra2:
+  name: NOAA Integrated Global Radiosonde Archive v2.2
+  provider: NOAA NCEI
+  station_list_url: https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt
+  station_list_mirror: https://www.ncei.noaa.gov/pub/data/igra/igra2-station-list.txt
+  data_por_url: https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-por/{station_id}-data.txt.zip
+  data_y2d_url: https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/{station_id}-data-beg2021.txt.zip
+  documentation: https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive
+  india_country_code: IN   # IGRA uses FIPS 10-4 country codes in station IDs
+  access: anonymous HTTPS
+  status: not_assessed
+
+copernicus_dem:
+  name: Copernicus DEM GLO-30 / GLO-90 (Digital SURFACE Model)
+  provider: ESA / Copernicus
+  documentation: https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+  notes: DSM — includes buildings and vegetation; not bare-earth terrain.
+  status: manual_import_required
+
+esa_worldcover:
+  name: ESA WorldCover 10 m 2021 v200
+  provider: ESA
+  documentation: https://esa-worldcover.org/en
+  status: manual_import_required
+
+wdpa:
+  name: World Database on Protected Areas
+  provider: UNEP-WCMC / IUCN (Protected Planet)
+  documentation: https://www.protectedplanet.net/en/thematic-areas/wdpa
+  licence: Non-commercial terms; read before use
+  status: manual_import_required
+
+airspace_india:
+  name: AAI eAIP India and associated AIP supplements / NOTAMs / AICs
+  provider: Airports Authority of India; DGCA
+  documentation: https://aim-india.aai.aero/
+  notes: Screening only; never official clearance. Layers must be manually digitised/imported with
+         document reference, effective date and validity.
+  status: manual_import_required
+
+grid_infrastructure:
+  name: Transmission lines and substations
+  provider: CEA (official); OpenStreetMap (preliminary reference only)
+  status: manual_import_required
+
+admin_boundaries:
+  name: Indian state/district boundaries
+  provider: user-supplied from Survey of India or other credible source
+  status: manual_import_required

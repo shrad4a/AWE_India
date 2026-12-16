@@ -1,0 +1,896 @@
+# AWE configurations. Every parameter: value, unit, source, uncertainty, evidence (published|derived|assumption|user).
+configurations:
+- id: tud-v3-25m2-partial
+  name: TU Delft 20 kW demonstrator with 25 m2 V3 LEI kite (partial, published values only)
+  architecture: ground-generation pumping kite
+  wing_type: leading-edge inflatable (LEI) membrane kite
+  reference: van der Vlugt R., Bley A., Noom M., Schmehl R. (2019) Quasi-steady model of a pumping kite power system. Renewable Energy 131:83-99.
+    doi:10.1016/j.renene.2018.07.023 (arXiv:1705.04133), Table 1.
+  notes: "Aerodynamic coefficients, generator rating, reeling-speed limits and elevation angle are NOT assigned here because the cited table rows\
+    \ could not be unambiguously attributed. Complete these from the paper before use. Section 3.2 of the same paper gives a different projected\
+    \ area (18.6 m2) and mass (10.6 kg) than Table 1 \u2014 this inconsistency is recorded, not resolved."
+  parameters:
+    wing_area_m2:
+      value: 25.0
+      unit: m2
+      source: Table 1 (wing surface area)
+      uncertainty: null
+      evidence: published
+    projected_area_m2:
+      value: 19.8
+      unit: m2
+      source: Table 1 (projected area); Sect. 3.2 states 18.6
+      uncertainty:
+        type: range
+        low: 18.6
+        high: 19.8
+      evidence: published
+    system_mass_kg:
+      value: 19.6
+      unit: kg
+      source: Table 1 (kite mass); Sect. 3.2 states 10.6
+      uncertainty:
+        type: range
+        low: 10.6
+        high: 19.6
+      evidence: published
+    tether_diameter_m:
+      value: 0.004
+      unit: m
+      source: Table 1
+      uncertainty: null
+      evidence: published
+    tether_density_kgm3:
+      value: 724.0
+      unit: kg/m3
+      source: Table 1
+      uncertainty: null
+      evidence: published
+    tether_drag_coefficient:
+      value: 1.1
+      unit: '-'
+      source: Table 1 (cylinder drag coefficient)
+      uncertainty: null
+      evidence: published
+    tether_length_min_m:
+      value: 234.0
+      unit: m
+      source: Table 1 / Sect. 4
+      uncertainty: null
+      evidence: published
+    tether_length_max_m:
+      value: 385.0
+      unit: m
+      source: Table 1 / Sect. 4
+      uncertainty: null
+      evidence: published
+    max_tether_force_N:
+      value: 3000.0
+      unit: N
+      source: Sect. 4 set traction force (used here as the force limit)
+      uncertainty: null
+      evidence: derived
+    lift_coefficient_out:
+      value: null
+      unit: '-'
+      source: unknown
+      uncertainty: null
+      evidence: null
+    drag_coefficient_out:
+      value: null
+      unit: '-'
+      source: unknown
+      uncertainty: null
+      evidence: null
+    lift_coefficient_in:
+      value: null
+      unit: '-'
+      source: unknown
+      uncertainty: null
+      evidence: null
+    drag_coefficient_in:
+      value: null
+      unit: '-'
+      source: unknown
+      uncertainty: null
+      evidence: null
+    elevation_angle_out_deg:
+      value: null
+      unit: deg
+      source: unknown
+      uncertainty: null
+      evidence: null
+    elevation_angle_in_deg:
+      value: null
+      unit: deg
+      source: unknown
+      uncertainty: null
+      evidence: null
+    max_reel_out_speed_ms:
+      value: null
+      unit: m/s
+      source: unknown
+      uncertainty: null
+      evidence: null
+    max_reel_in_speed_ms:
+      value: null
+      unit: m/s
+      source: unknown
+      uncertainty: null
+      evidence: null
+    generator_efficiency:
+      value: null
+      unit: '-'
+      source: unknown
+      uncertainty: null
+      evidence: null
+    motor_efficiency:
+      value: null
+      unit: '-'
+      source: unknown
+      uncertainty: null
+      evidence: null
+    rated_power_W:
+      value: null
+      unit: W
+      source: paper states 20 kW nominal TRACTION power, not electrical rating
+      uncertainty: null
+      evidence: null
+    cut_in_wind_ms:
+      value: null
+      unit: m/s
+      source: unknown
+      uncertainty: null
+      evidence: null
+    cut_out_wind_ms:
+      value: null
+      unit: m/s
+      source: unknown
+      uncertainty: null
+      evidence: null
+    min_altitude_m:
+      value: null
+      unit: m
+      source: unknown
+      uncertainty: null
+      evidence: null
+    max_altitude_m:
+      value: null
+      unit: m
+      source: unknown
+      uncertainty: null
+      evidence: null
+- id: demo-assumed-25m2
+  name: DEMONSTRATION ONLY - 25 m2 pumping kite with analyst-assumed aerodynamics
+  architecture: ground-generation pumping kite
+  wing_type: LEI membrane kite (assumed)
+  reference: Geometry/tether values copied from the published partial configuration above. All other values are ASSUMPTIONS chosen to exercise
+    the software; they are not measured properties of any system. Replace with sourced values before drawing scientific conclusions.
+  notes: Results from this configuration must be labelled 'assumed-parameter demonstration'.
+  parameters:
+    wing_area_m2:
+      value: 25.0
+      unit: m2
+      source: copied from tud-v3-25m2-partial
+      uncertainty: null
+      evidence: published
+    projected_area_m2:
+      value: 19.8
+      unit: m2
+      source: copied from tud-v3-25m2-partial
+      uncertainty:
+        type: uniform
+        low: 18.6
+        high: 19.8
+      evidence: published
+    system_mass_kg:
+      value: 19.6
+      unit: kg
+      source: copied from tud-v3-25m2-partial
+      uncertainty: null
+      evidence: published
+    tether_diameter_m:
+      value: 0.004
+      unit: m
+      source: copied
+      uncertainty: null
+      evidence: published
+    tether_density_kgm3:
+      value: 724.0
+      unit: kg/m3
+      source: copied
+      uncertainty: null
+      evidence: published
+    tether_drag_coefficient:
+      value: 1.1
+      unit: '-'
+      source: copied
+      uncertainty:
+        type: uniform
+        low: 1.0
+        high: 1.2
+      evidence: published
+    tether_length_min_m:
+      value: 234.0
+      unit: m
+      source: copied
+      uncertainty: null
+      evidence: published
+    tether_length_max_m:
+      value: 385.0
+      unit: m
+      source: copied
+      uncertainty: null
+      evidence: published
+    max_tether_force_N:
+      value: 3000.0
+      unit: N
+      source: copied
+      uncertainty: null
+      evidence: derived
+    lift_coefficient_out:
+      value: 0.8
+      unit: '-'
+      source: analyst assumption
+      uncertainty:
+        type: uniform
+        low: 0.6
+        high: 1.0
+      evidence: assumption
+    drag_coefficient_out:
+      value: 0.2
+      unit: '-'
+      source: analyst assumption
+      uncertainty:
+        type: uniform
+        low: 0.15
+        high: 0.25
+      evidence: assumption
+    lift_coefficient_in:
+      value: 0.1
+      unit: '-'
+      source: analyst assumption
+      uncertainty:
+        type: uniform
+        low: 0.05
+        high: 0.2
+      evidence: assumption
+    drag_coefficient_in:
+      value: 0.1
+      unit: '-'
+      source: analyst assumption
+      uncertainty:
+        type: uniform
+        low: 0.07
+        high: 0.15
+      evidence: assumption
+    elevation_angle_out_deg:
+      value: 25.0
+      unit: deg
+      source: analyst assumption
+      uncertainty:
+        type: uniform
+        low: 20.0
+        high: 35.0
+      evidence: assumption
+    elevation_angle_in_deg:
+      value: 60.0
+      unit: deg
+      source: analyst assumption
+      uncertainty: null
+      evidence: assumption
+    max_reel_out_speed_ms:
+      value: 8.0
+      unit: m/s
+      source: analyst assumption
+      uncertainty: null
+      evidence: assumption
+    max_reel_in_speed_ms:
+      value: 10.0
+      unit: m/s
+      source: analyst assumption
+      uncertainty: null
+      evidence: assumption
+    generator_efficiency:
+      value: 0.9
+      unit: '-'
+      source: analyst assumption (drivetrain+generator, reel-out)
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    motor_efficiency:
+      value: 0.9
+      unit: '-'
+      source: analyst assumption (motor+drivetrain, reel-in)
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    rated_power_W:
+      value: 20000.0
+      unit: W
+      source: analyst assumption (electrical rating)
+      uncertainty: null
+      evidence: assumption
+    cut_in_wind_ms:
+      value: 4.0
+      unit: m/s
+      source: analyst assumption (launch/operation threshold at operating altitude)
+      uncertainty: null
+      evidence: assumption
+    cut_out_wind_ms:
+      value: 20.0
+      unit: m/s
+      source: analyst assumption
+      uncertainty: null
+      evidence: assumption
+    min_altitude_m:
+      value: 100.0
+      unit: m
+      source: analyst assumption
+      uncertainty: null
+      evidence: assumption
+    max_altitude_m:
+      value: 600.0
+      unit: m
+      source: analyst assumption (bounded by tether length x sin(elevation))
+      uncertainty: null
+      evidence: assumption
+- id: e4-tud-20kw-25m2
+  name: "E4 \xB7 TU Delft 20 kW, 25 m2 LEI kite (experimental baseline)"
+  architecture: ground-generation pumping kite
+  wing_type: leading-edge inflatable
+  reference: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case). Reel-out speed limit 8 m/s from the associated
+    experimental-system description.
+  notes: "v0.5: kite-only CD = CL/(L/D_k) from Table 1 (L/D_k 3.6 traction, 3.5 retraction). The earlier version derived CD from CR (which already\
+    \ includes tether drag) and the model then added tether drag a second time, overestimating the moderate case by about 58 percent. With kite-only\
+    \ CD this configuration gives about 2.8 kW at the moderate case's 10.1 m/s traction-altitude wind (measured mean cycle power 2.79 kW); with the\
+    \ strong-case parameters the same check gave 5.6 kW against 6.5 kW measured. Electrical efficiencies 0.9 are assumed. The reel-in elevation (60 deg, assumed) is a large uncertainty. Max reel-in speed and electrical\
+    \ efficiencies are NOT published here (assumed). 20 kW is the system class (traction), used as generator limit. Model assumes azimuth 0 (paper: ~10.6 deg)."
+  parameters:
+    wing_area_m2:
+      value: 25.0
+      unit: m2
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    projected_area_m2:
+      value: 19.8
+      unit: m2
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case) (Sect. 3.2 states 18.6)
+      uncertainty:
+        type: uniform
+        low: 18.6
+        high: 19.8
+      evidence: published
+    system_mass_kg:
+      value: 19.6
+      unit: kg
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    tether_diameter_m:
+      value: 0.004
+      unit: m
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    tether_density_kgm3:
+      value: 724.0
+      unit: kg/m3
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    tether_drag_coefficient:
+      value: 1.1
+      unit: '-'
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    tether_length_min_m:
+      value: 234.0
+      unit: m
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    tether_length_max_m:
+      value: 385.0
+      unit: m
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty: null
+      evidence: published
+    max_tether_force_N:
+      value: 3200.0
+      unit: N
+      source: experimental force-control setting ~3.2 kN (Table 1 reel-out mean 3,069 N)
+      uncertainty: null
+      evidence: published
+    lift_coefficient_out:
+      value: 0.59
+      unit: '-'
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty:
+        type: uniform
+        low: 0.59
+        high: 0.69
+      evidence: published
+    drag_coefficient_out:
+      value: 0.164
+      unit: '-'
+      source: 'derived: KITE-ONLY CD = CL / (L/D_k) = 0.59 / 3.6 (Table 1 traction L/D_k, moderate case; strong case 0.69/4.0 = 0.17). The model adds tether drag itself, so the tether must not be counted here.'
+      uncertainty:
+        type: uniform
+        low: 0.14
+        high: 0.18
+      evidence: derived
+    lift_coefficient_in:
+      value: 0.15
+      unit: '-'
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty:
+        type: uniform
+        low: 0.15
+        high: 0.17
+      evidence: published
+    drag_coefficient_in:
+      value: 0.043
+      unit: '-'
+      source: 'derived: KITE-ONLY CD = CL / (L/D_k) = 0.15 / 3.5 (Table 1 retraction L/D_k, moderate case; strong case 0.17/3.1 = 0.055). The model adds tether drag itself.'
+      uncertainty:
+        type: uniform
+        low: 0.035
+        high: 0.06
+      evidence: derived
+    elevation_angle_out_deg:
+      value: 26.6
+      unit: deg
+      source: van der Vlugt et al. 2019, Renew. Energy 131:83-99, Table 1 (moderate-wind case)
+      uncertainty:
+        type: uniform
+        low: 26.6
+        high: 27.0
+      evidence: published
+    elevation_angle_in_deg:
+      value: 60.0
+      unit: deg
+      source: assumption (retraction elevation not taken from paper)
+      uncertainty: null
+      evidence: assumption
+    max_reel_out_speed_ms:
+      value: 8.0
+      unit: m/s
+      source: experimental system limit (associated system description)
+      uncertainty: null
+      evidence: published
+    max_reel_in_speed_ms:
+      value: 10.0
+      unit: m/s
+      source: "assumption \u2014 not published"
+      uncertainty:
+        type: uniform
+        low: 6.0
+        high: 12.0
+      evidence: assumption
+    generator_efficiency:
+      value: 0.9
+      unit: '-'
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    motor_efficiency:
+      value: 0.9
+      unit: '-'
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    rated_power_W:
+      value: 20000.0
+      unit: W
+      source: 20 kW system class (traction); used as generator limit
+      uncertainty: null
+      evidence: derived
+    cut_in_wind_ms:
+      value: 4.0
+      unit: m/s
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    cut_out_wind_ms:
+      value: 20.0
+      unit: m/s
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    min_altitude_m:
+      value: 100.0
+      unit: m
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_altitude_m:
+      value: 500.0
+      unit: m
+      source: 'assumption (paper flights: mean height ~140-250 m)'
+      uncertainty: null
+      evidence: assumption
+- id: falcon-100kw
+  name: Kitepower Falcon 100 kW (manufacturer specs + assumed aerodynamics)
+  architecture: ground-generation pumping kite
+  wing_type: soft kite
+  reference: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against the\
+    \ PDF"
+  notes: Area, power, wind limits, altitude and tether length from manufacturer summary. Aerodynamics, reel speeds, force limit, tether diameter
+    and efficiencies are ASSUMED. Do not report as Falcon performance.
+  parameters:
+    wing_area_m2:
+      value: 60.0
+      unit: m2
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF (laid-out)"
+      uncertainty: null
+      evidence: published
+    projected_area_m2:
+      value: 47.0
+      unit: m2
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF"
+      uncertainty: null
+      evidence: published
+    system_mass_kg:
+      value: null
+      unit: kg
+      source: unknown
+      uncertainty: null
+      evidence: null
+    tether_diameter_m:
+      value: 0.01
+      unit: m
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.008
+        high: 0.014
+      evidence: assumption
+    tether_density_kgm3:
+      value: 970.0
+      unit: kg/m3
+      source: assumption (UHMWPE)
+      uncertainty: null
+      evidence: assumption
+    tether_drag_coefficient:
+      value: 1.1
+      unit: '-'
+      source: assumption (cylinder)
+      uncertainty: null
+      evidence: assumption
+    tether_length_min_m:
+      value: 200.0
+      unit: m
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    tether_length_max_m:
+      value: 358.0
+      unit: m
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF (~358 m in one listing)"
+      uncertainty: null
+      evidence: published
+    max_tether_force_N:
+      value: 14000.0
+      unit: N
+      source: 'assumption: ~P_rated/(eta*v_out) = 100 kW/(0.9*8 m/s)'
+      uncertainty:
+        type: uniform
+        low: 10000
+        high: 20000
+      evidence: assumption
+    lift_coefficient_out:
+      value: 0.59
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.5
+        high: 0.9
+      evidence: assumption
+    drag_coefficient_out:
+      value: 0.155
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.12
+        high: 0.2
+      evidence: assumption
+    lift_coefficient_in:
+      value: 0.15
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.1
+        high: 0.2
+      evidence: assumption
+    drag_coefficient_in:
+      value: 0.132
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.08
+        high: 0.16
+      evidence: assumption
+    elevation_angle_out_deg:
+      value: 27.0
+      unit: deg
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 22
+        high: 35
+      evidence: assumption
+    elevation_angle_in_deg:
+      value: 60.0
+      unit: deg
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_reel_out_speed_ms:
+      value: 8.0
+      unit: m/s
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_reel_in_speed_ms:
+      value: 10.0
+      unit: m/s
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    generator_efficiency:
+      value: 0.9
+      unit: '-'
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    motor_efficiency:
+      value: 0.9
+      unit: '-'
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    rated_power_W:
+      value: 100000.0
+      unit: W
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF (nominal 100 kW)"
+      uncertainty: null
+      evidence: published
+    cut_in_wind_ms:
+      value: 5.0
+      unit: m/s
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF (minimum launching wind 5 m/s; cut-in 2 m/s listed)"
+      uncertainty: null
+      evidence: published
+    cut_out_wind_ms:
+      value: 15.0
+      unit: m/s
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF (maximum operating wind)"
+      uncertainty: null
+      evidence: published
+    min_altitude_m:
+      value: 100.0
+      unit: m
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_altitude_m:
+      value: 350.0
+      unit: m
+      source: "Kitepower Falcon AWES-100 manufacturer summary (thekitepower.com product PDF) \u2014 values as relayed by user; verify against\
+        \ the PDF (maximum flight altitude)"
+      uncertainty: null
+      evidence: published
+- id: skysails-pn14-200kw
+  name: SkySails PN-14 200 kW (manufacturer specs + assumed aerodynamics)
+  architecture: ground-generation pumping kite
+  wing_type: soft kite with control pod
+  reference: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer"
+  notes: Kite area range 90-180 m2; 135 m2 (mid) used with 0.8 projected-area factor (assumption). Aerodynamics, reel speeds, force limit and
+    efficiencies ASSUMED.
+  parameters:
+    wing_area_m2:
+      value: 135.0
+      unit: m2
+      source: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer (90-180 m2; mid\
+        \ value)"
+      uncertainty:
+        type: uniform
+        low: 90
+        high: 180
+      evidence: published
+    projected_area_m2:
+      value: 108.0
+      unit: m2
+      source: 'assumption: 0.8 x 135 m2'
+      uncertainty:
+        type: uniform
+        low: 72
+        high: 144
+      evidence: assumption
+    system_mass_kg:
+      value: null
+      unit: kg
+      source: unknown
+      uncertainty: null
+      evidence: null
+    tether_diameter_m:
+      value: 0.014
+      unit: m
+      source: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer"
+      uncertainty: null
+      evidence: published
+    tether_density_kgm3:
+      value: 970.0
+      unit: kg/m3
+      source: assumption (UHMWPE)
+      uncertainty: null
+      evidence: assumption
+    tether_drag_coefficient:
+      value: 1.1
+      unit: '-'
+      source: assumption (cylinder)
+      uncertainty: null
+      evidence: assumption
+    tether_length_min_m:
+      value: 400.0
+      unit: m
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    tether_length_max_m:
+      value: 800.0
+      unit: m
+      source: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer"
+      uncertainty: null
+      evidence: published
+    max_tether_force_N:
+      value: 28000.0
+      unit: N
+      source: 'assumption: ~200 kW/(0.9*8 m/s)'
+      uncertainty:
+        type: uniform
+        low: 20000
+        high: 40000
+      evidence: assumption
+    lift_coefficient_out:
+      value: 0.59
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.5
+        high: 0.9
+      evidence: assumption
+    drag_coefficient_out:
+      value: 0.155
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.12
+        high: 0.2
+      evidence: assumption
+    lift_coefficient_in:
+      value: 0.15
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.1
+        high: 0.2
+      evidence: assumption
+    drag_coefficient_in:
+      value: 0.132
+      unit: '-'
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 0.08
+        high: 0.16
+      evidence: assumption
+    elevation_angle_out_deg:
+      value: 27.0
+      unit: deg
+      source: 'ASSUMPTION: E4 aerodynamic value used as calibration placeholder (not Falcon data)'
+      uncertainty:
+        type: uniform
+        low: 22
+        high: 35
+      evidence: assumption
+    elevation_angle_in_deg:
+      value: 60.0
+      unit: deg
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_reel_out_speed_ms:
+      value: 8.0
+      unit: m/s
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_reel_in_speed_ms:
+      value: 10.0
+      unit: m/s
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    generator_efficiency:
+      value: 0.9
+      unit: '-'
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    motor_efficiency:
+      value: 0.9
+      unit: '-'
+      source: assumption
+      uncertainty:
+        type: uniform
+        low: 0.85
+        high: 0.95
+      evidence: assumption
+    rated_power_W:
+      value: 200000.0
+      unit: W
+      source: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer (up to 200 kW cycle\
+        \ power)"
+      uncertainty: null
+      evidence: published
+    cut_in_wind_ms:
+      value: 4.0
+      unit: m/s
+      source: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer (operating range\
+        \ 4-25 m/s)"
+      uncertainty: null
+      evidence: published
+    cut_out_wind_ms:
+      value: 25.0
+      unit: m/s
+      source: "SkySails SKS PN-14 flyer (skysails-power.com, 2024) \u2014 values as relayed by user; verify against the flyer"
+      uncertainty: null
+      evidence: published
+    min_altitude_m:
+      value: 150.0
+      unit: m
+      source: assumption
+      uncertainty: null
+      evidence: assumption
+    max_altitude_m:
+      value: 600.0
+      unit: m
+      source: assumption (tether 800 m)
+      uncertainty: null
+      evidence: assumption

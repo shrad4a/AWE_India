@@ -1,0 +1,16 @@
+services:
+  atlas:
+    build: .
+    image: india-awe-atlas:0.1.0
+    ports: ["8501:8501"]
+    env_file: [.env]
+    volumes:
+      - ./data:/app/data            # raw/processed data persist on the host
+      - ./outputs:/app/outputs      # experiments, reports
+      # Optional credentials — uncomment only if the files exist on the host (Docker would otherwise create directories):
+      # - ${HOME}/.cdsapirc:/root/.cdsapirc:ro
+      # - ${HOME}/.netrc:/root/.netrc:ro
+  tests:
+    build: .
+    command: ["python", "-m", "pytest", "-q"]
+    profiles: ["test"]

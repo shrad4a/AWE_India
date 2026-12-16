@@ -1,0 +1,6 @@
+# extra packages for the dashboard backend and the GIS build (run: pip install -U -r requirements-dashboard.txt)
+# The page itself is React; its built files are in dashboard/web/dist, so Node.js is NOT needed to run it.
+geopandas>=1.0
+pyogrio>=0.7
+shapely>=2.0
+requests

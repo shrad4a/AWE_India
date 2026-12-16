@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+# data and outputs (keep folder skeleton)
+data/raw/*
+data/interim/*
+data/processed/*
+data/gis/*
+data/experimental/*
+data/manifest.jsonl
+outputs/*/*
+!**/.gitkeep
+# reference data can be committed only if small and licence permits
+data/reference/user_awe_configurations.yaml
